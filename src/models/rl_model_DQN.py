@@ -191,7 +191,7 @@ class DQN(nn.Module):
 
         return q
     
-    def train(self, target, mini_batch, is_weights):
+    def update(self, target, mini_batch, is_weights):
         """
         용도: `train_rl.py`가 호출하는 메인 학습 함수. DQN 네트워크를 1 스텝 업데이트합니다.
         Args:

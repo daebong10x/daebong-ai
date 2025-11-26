@@ -240,7 +240,7 @@ def train():
       )
 
       #training Q-Net
-      td_error = q_main.train(target, mini_batch, is_weights_b)
+      td_error = q_main.update(target, mini_batch, is_weights_b)
 
       # PER update
       buffer.update_priorities(idxs_b, td_error)

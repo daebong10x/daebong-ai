@@ -199,7 +199,7 @@ class ModelInferenceEngine:
             6. 로드된 경로를 `self.latest_rl_path_loaded` 속성에 저장합니다.
         """
         print(f'Searching for latest DQN checkpoint in {self.rl_model_dir}')
-        search_path = os.path.join(self.rl_model_dir, 'dqn_checkpoint_*.pth')
+        search_path = os.path.join(self.rl_model_dir, 'checkpoint_ep*.pth')
         checkpoints = glob.glob(search_path)
         if not checkpoints:
             print(f'!!! Warning: No DQN checkpoints found matching : {search_path}.')
@@ -209,9 +209,10 @@ class ModelInferenceEngine:
         latest_checkpoint_path = max(checkpoints, key=os.path.getctime)
         print(f'Loading RL weights from {latest_checkpoint_path}')
         try:
-            checkpoint = torch.load(latest_checkpoint_path, map_location = self.device)
-            self.q_network.load_state_dict(checkpoint['q_main_state_dict'])
+            checkpoint = torch.load(latest_checkpoint_path, map_location = self.device, weights_only=False)
+            # eval() 모드 먼저 설정 (DQN.train() 메서드 충돌 방지)
             self.q_network.eval()
+            self.q_network.load_state_dict(checkpoint['q_main_state_dict'])
             print('RL Model (DQN) loaded and set to eval mode')
 
             self.latest_rl_path_loaded = latest_checkpoint_path

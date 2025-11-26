@@ -26,7 +26,41 @@ class MLFeatures(BaseModel):
     """
     features: Dict[str, Any] = Field(
         ..., 
-        example={"year": 2025, "month": 11, "dayofweek": 5, "price_lag_7d": 20000, "seller_cs_rate": 0.01}
+        # example={"year": 2025, "month": 11, "dayofweek": 5, "price_lag_7d": 20000, "seller_cs_rate": 0.01}
+        example={
+            "features": {
+            "year": 2025,
+            "month": 11,
+            "day": 26,
+            "dayofweek": 2,
+            "quarter": 4,
+            "weekofyear": 48,
+            "is_spring": 0,
+            "is_summer": 0,
+            "is_fall": 1,
+            "is_winter": 0,
+            "도매시장_encoded": 0,
+            "품종_encoded": 1,
+            "산지-광역시도_encoded": 0,
+            "산지-시군구_encoded": 0,
+            "등급_encoded": 1,
+            "avgRhm": 65.0,
+            "minTa": 5.0,
+            "maxTa": 15.0,
+            "avgTa": 10.0,
+            "sumRn": 0.0,
+            "avgWs": 2.5,
+            "total_trade_volume_log": 8.5,
+            "total_trade_amount_log": 15.0,
+            "price_lag_7d": 25000,
+            "price_std_7d": 1500,
+            "price_lag_14d": 24000,
+            "price_std_14d": 2000,
+            "price_lag_30d": 23000,
+            "price_std_30d": 2500,
+            "price_change_7d": 0.05
+            }
+        }
     )
 
 class PricePredictionResponse(BaseModel):

@@ -48,3 +48,8 @@ logs/
 # Environment variables
 .env
 .env.local
+
+
+
+.DS_Store
+data/.DS_Store
