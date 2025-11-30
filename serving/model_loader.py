@@ -59,18 +59,18 @@ class ModelLoader:
             5. RL 모델(pth)의 경우, 파일 경로 전체를 반환합니다.
         """
         search_path = os.path.join(model_dir, f"{search_prefix}_*.pkl") # ML 모델 기준
-
-        if search_prefix == "checkpoint_ep": # RL 모델 기준
-            search_path = os.path.join(model_dir, "checkpoint_ep*.pth")
+        
+        if search_prefix == "dqn_checkpoint": # RL 모델 기준
+            search_path = os.path.join(model_dir, "dqn_checkpoint_*.pth")
 
         files = glob.glob(search_path)
         if not files:
             return None # 해당 경로에 파일이 없음
-
+            
         # 수정 시간(ctime) 기준 가장 최신 파일
         latest_file_path = max(files, key=os.path.getctime)
-
-        if search_prefix == "checkpoint_ep":
+        
+        if search_prefix == "dqn_checkpoint":
             return latest_file_path # RL은 전체 경로 반환
         else:
             # ML은 접두사 반환 (예: price_ensemble_20251112_133540)
@@ -103,7 +103,7 @@ class ModelLoader:
         # 1. 디스크에서 가장 최신 모델 정보 확인
         latest_price_on_disk = self._find_latest_model_path(ML_MODEL_PATH, "price_ensemble")
         latest_quality_on_disk = self._find_latest_model_path(ML_MODEL_PATH, "quality_ensemble")
-        latest_rl_on_disk = self._find_latest_model_path(RL_MODEL_PATH, "checkpoint_ep")
+        latest_rl_on_disk = self._find_latest_model_path(RL_MODEL_PATH, "dqn_checkpoint")
 
         # 2. 현재 로드된 모델과 비교하여 업데이트가 필요한지 확인
         needs_update = False
